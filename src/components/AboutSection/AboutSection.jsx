@@ -15,8 +15,8 @@ const AboutSection = () => {
         constructor() {
           this.name = "DURGA PRASAD PILLI";
           this.dayOfBirthTimestamp = "09-Oct-2003";
-          this.email = "contact.durgaprasadpilli@gmail.com";
-          this.phoneNumber = 8639981992;
+          this.email = process.env.REACT_APP_CONTACT_EMAIL;
+          this.phoneNumber = process.env.REACT_APP_CONTACT_PHONE;
         }
 
         workExperience() {
@@ -133,9 +133,9 @@ const AboutSection = () => {
   <br />
   {'        '}this.dayOfBirthTimestamp = "<span className="string">09-Oct-2003</span>";
   <br />
-  {'        '}this.email = "<span className="string">contact.durgaprasadpilli@gmail.com</span>";
+  {'        '}this.email = "<span className="string">{process.env.REACT_APP_CONTACT_EMAIL}</span>";
   <br />
-  {'        '}this.phoneNumber = <span className="number">8639981992</span>;
+  {'        '}this.phoneNumber = <span className="number">{process.env.REACT_APP_CONTACT_PHONE}</span>;
   <br />
   {'    }'}
   <br /><br />

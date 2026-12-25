@@ -4,7 +4,7 @@ import { FaEnvelope, FaMapMarkerAlt, FaPhoneAlt } from "react-icons/fa";
 import { FaLinkedin, FaGithub, FaInstagram } from "react-icons/fa";
 import emailjs from "emailjs-com";
 
-const recipient = "contact.durgaprasadpilli@gmail.com";
+const recipient = process.env.REACT_APP_CONTACT_EMAIL;
 
 const ContactSection = () => {
   const [formData, setFormData] = useState({
@@ -37,16 +37,25 @@ const ContactSection = () => {
     setIsSubmitting(true);
     setSubmitStatus(null);
     try {
+      if (
+        !recipient ||
+        !process.env.REACT_APP_EMAILJS_SERVICE_ID ||
+        !process.env.REACT_APP_EMAILJS_TEMPLATE_ID ||
+        !process.env.REACT_APP_EMAILJS_PUBLIC_KEY
+      ) {
+        setSubmitStatus("unavailable");
+        return;
+      }
       await emailjs.send(
-        "service_ycz4w6q",
-        "template_6kvmjyf",
+        process.env.REACT_APP_EMAILJS_SERVICE_ID,
+        process.env.REACT_APP_EMAILJS_TEMPLATE_ID,
         {
           from_name: formData.name,
           from_email: formData.email,
           message: formData.message,
           to_email: recipient,
         },
-        "OrSy3bceIKdbabFv2",
+        process.env.REACT_APP_EMAILJS_PUBLIC_KEY,
       );
       setSubmitStatus("success");
       setFormData({ name: "", email: "", message: "" });
@@ -129,7 +138,7 @@ const ContactSection = () => {
           </div>
           <div className="info-row">
             <FaPhoneAlt className="icon" />
-            <span>+91-8639981992</span>
+            <span>+91-{process.env.REACT_APP_CONTACT_PHONE}</span>
           </div>
         </div>
       </div>

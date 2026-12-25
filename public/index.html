@@ -32,13 +32,13 @@
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
 
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WFKPNRQ0HL"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=%REACT_APP_GA_MEASUREMENT_ID%"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
 
-      gtag('config', 'G-WFKPNRQ0HL');
+      gtag('config', '%REACT_APP_GA_MEASUREMENT_ID%');
     </script>
 
     <!-- Structured Data (Schema Markup) -->
