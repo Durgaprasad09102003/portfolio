@@ -20,7 +20,7 @@ const FooterSection = () => {
           <div className="footer-top">
             <div className="footer-left">
               <FaRegCopyright className="footer-icon" />
-              <span>Copyright 2025</span>
+              <span>Copyright {new Date().getFullYear()}</span>
             </div>
             <div className="footer-links-right">
               <button className="privacy-btn" onClick={openPrivacy}>Privacy Policy</button>

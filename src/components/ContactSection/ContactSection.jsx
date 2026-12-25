@@ -2,54 +2,59 @@ import React, { useState } from "react";
 import "./ContactSection.css";
 import { FaEnvelope, FaMapMarkerAlt, FaPhoneAlt } from "react-icons/fa";
 import { FaLinkedin, FaGithub, FaInstagram } from "react-icons/fa";
-import emailjs from 'emailjs-com';
+import emailjs from "emailjs-com";
+
+const recipient = "contact.durgaprasadpilli@gmail.com";
 
 const ContactSection = () => {
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    message: ''
+    name: "",
+    email: "",
+    message: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
+    setSubmitStatus(null);
+    setFormData((prev) => ({
       ...prev,
-      [name]: value
+      [name]: value,
     }));
   };
 
-  const handleSubmit = (e) => {
+  const draft = new URLSearchParams({
+    subject: "Portfolio message from " + formData.name,
+    body: formData.message + "\n\n" + formData.name + "\n" + formData.email,
+  })
+    .toString()
+    .replace(/\+/g, "%20");
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
     setIsSubmitting(true);
     setSubmitStatus(null);
-    
-    // EmailJS integration
-    emailjs.send(
-      'service_4u1539n',
-      'template_6kvmjyf',
-      {
-        from_name: formData.name,
-        from_email: formData.email,
-        message: formData.message,
-        to_email: 'contact.durgaprasadpilli@gmail.com'
-      },
-      'MHZlRs3_uc-S5NZ5w'
-    )
-    .then((response) => {
-      console.log('SUCCESS!', response.status, response.text);
-      setSubmitStatus('success');
-      setFormData({ name: '', email: '', message: '' });
-    })
-    .catch((err) => {
-      console.error('FAILED...', err);
-      setSubmitStatus('error');
-    })
-    .finally(() => {
+    try {
+      await emailjs.send(
+        "service_ycz4w6q",
+        "template_6kvmjyf",
+        {
+          from_name: formData.name,
+          from_email: formData.email,
+          message: formData.message,
+          to_email: recipient,
+        },
+        "OrSy3bceIKdbabFv2",
+      );
+      setSubmitStatus("success");
+      setFormData({ name: "", email: "", message: "" });
+    } catch (error) {
+      setSubmitStatus(error?.status === 412 ? "unavailable" : "error");
+    } finally {
       setIsSubmitting(false);
-    });
+    }
   };
 
   return (
@@ -62,48 +67,53 @@ const ContactSection = () => {
 
       <div className="contact-container1">
         <form className="contact-form" onSubmit={handleSubmit}>
-          <input 
-            type="text" 
+          <input
+            type="text"
             name="name"
-            placeholder="Name" 
-            className="contact-input" 
+            placeholder="Name"
+            className="contact-input"
             value={formData.name}
+            readOnly={isSubmitting}
             onChange={handleChange}
             required
           />
-          <input 
-            type="email" 
+          <input
+            type="email"
             name="email"
-            placeholder="Email" 
-            className="contact-input" 
+            placeholder="Email"
+            className="contact-input"
             value={formData.email}
+            readOnly={isSubmitting}
             onChange={handleChange}
             required
           />
-          <textarea 
+          <textarea
             name="message"
-            placeholder="Message" 
-            className="contact-textarea" 
+            placeholder="Message"
+            className="contact-textarea"
             value={formData.message}
+            readOnly={isSubmitting}
             onChange={handleChange}
             required
           />
-          <button 
-            type="submit" 
-            className="send-button"
-            disabled={isSubmitting}
-          >
-            {isSubmitting ? 'Sending...' : 'Send Message'}
+          <button type="submit" className="send-button" disabled={isSubmitting}>
+            {isSubmitting ? "Sending..." : "Send Message"}
           </button>
-          
-          {submitStatus === 'success' && (
-            <div className="status-message success">
+
+          {submitStatus === "success" && (
+            <div role="status" className="status-message success">
               Message sent successfully!
             </div>
           )}
-          {submitStatus === 'error' && (
-            <div className="status-message error">
-              Failed to send message. Please try again.
+          {(submitStatus === "error" || submitStatus === "unavailable") && (
+            <div role="alert" className="status-message error">
+              {submitStatus === "unavailable"
+                ? "The contact form is temporarily unavailable. Your message was not sent."
+                : "We could not confirm delivery. Your draft is still here."}{" "}
+              <a href={`mailto:${recipient}?${draft}`}>
+                Open draft in your email app
+              </a>{" "}
+              and press Send there.
             </div>
           )}
         </form>
@@ -111,7 +121,7 @@ const ContactSection = () => {
         <div className="contact-info1">
           <div className="info-row">
             <FaEnvelope className="icon" />
-            <span>contact.durgaprasadpilli@gmail.com</span>
+            <a href={`mailto:${recipient}`}>{recipient}</a>
           </div>
           <div className="info-row">
             <FaMapMarkerAlt className="icon" />
@@ -125,25 +135,25 @@ const ContactSection = () => {
       </div>
 
       <div className="social-icons">
-        <a 
-          href="https://www.linkedin.com/in/durga-prasad-pilli-a1056329b/" 
-          target="_blank" 
+        <a
+          href="https://www.linkedin.com/in/durga-prasad-pilli-a1056329b/"
+          target="_blank"
           rel="noopener noreferrer"
           aria-label="LinkedIn"
         >
           <FaLinkedin />
         </a>
-        <a 
-          href="https://github.com/Durgaprasad09102003" 
-          target="_blank" 
+        <a
+          href="https://github.com/Durgaprasad09102003"
+          target="_blank"
           rel="noopener noreferrer"
           aria-label="GitHub"
         >
           <FaGithub />
         </a>
-        <a 
-          href="https://www.instagram.com/durgaprasad.jp?igsh=cHptYnpwMXA1czNq" 
-          target="_blank" 
+        <a
+          href="https://www.instagram.com/durgaprasad.jp?igsh=cHptYnpwMXA1czNq"
+          target="_blank"
           rel="noopener noreferrer"
           aria-label="Instagram"
         >

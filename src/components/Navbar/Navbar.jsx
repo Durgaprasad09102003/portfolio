@@ -17,10 +17,13 @@ import { HashLink } from "react-router-hash-link";
 import "./Navbar.css";
 import assets from "../../assets/assets";
 
-
 const Navbar = () => {
   const [isPlaying, setIsPlaying] = useState(false);
-  const [audio] = useState(new Audio(assets.DPaudio));
+  const [audio] = useState(() => {
+    const player = new Audio();
+    player.preload = "none";
+    return player;
+  });
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(window.innerWidth < 1440);
   const sidebarRef = useRef(null);
@@ -31,15 +34,45 @@ const Navbar = () => {
     { icon: <FaHome size={18} />, label: "Home", type: "route", path: "/" },
     ...(location.pathname === "/"
       ? [
-          { icon: <FaStar size={18} />, label: "Skills", type: "hash", path: "#skills" },
-          { icon: <FaUser size={18} />, label: "About", type: "hash", path: "#about" },
-          { icon: <FaEnvelope size={18} />, label: "Contact", type: "hash", path: "#contact" },
+          {
+            icon: <FaStar size={18} />,
+            label: "Skills",
+            type: "hash",
+            path: "#skills",
+          },
+          {
+            icon: <FaUser size={18} />,
+            label: "About",
+            type: "hash",
+            path: "#about",
+          },
+          {
+            icon: <FaEnvelope size={18} />,
+            label: "Contact",
+            type: "hash",
+            path: "#contact",
+          },
         ]
       : []),
     // ✅ Resume now external (opens new tab)
-    { icon: <FaRegFileAlt size={18} />, label: "Resume", type: "external", path: assets.Resume },
-    { icon: <FaBriefcase size={18} />, label: "Projects", type: "route", path: "/projects" },
-    { icon: <FaImages size={18} />, label: "Albums", type: "route", path: "/albums" }
+    {
+      icon: <FaRegFileAlt size={18} />,
+      label: "Resume",
+      type: "external",
+      path: assets.Resume,
+    },
+    {
+      icon: <FaBriefcase size={18} />,
+      label: "Projects",
+      type: "route",
+      path: "/projects",
+    },
+    {
+      icon: <FaImages size={18} />,
+      label: "Albums",
+      type: "route",
+      path: "/albums",
+    },
     /*{ icon: <FaFileVideo size={18} />, label: "Visume", type: "route", path: "/visume" },*/
   ];
 
@@ -93,9 +126,11 @@ const Navbar = () => {
       audio.pause();
       setIsPlaying(false);
     } else {
-      audio.currentTime = 0;
-      audio.play().catch((e) => console.error("Audio error:", e));
-      setIsPlaying(true);
+      if (!audio.src) audio.src = assets.DPaudio;
+      audio
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch(() => setIsPlaying(false));
     }
   };
 
@@ -109,7 +144,11 @@ const Navbar = () => {
   return (
     <>
       {isMobile && isMobileOpen && (
-        <div className="mobile-overlay" onClick={() => setIsMobileOpen(false)} aria-hidden="true" />
+        <div
+          className="mobile-overlay"
+          onClick={() => setIsMobileOpen(false)}
+          aria-hidden="true"
+        />
       )}
 
       {isMobile && (
@@ -123,11 +162,19 @@ const Navbar = () => {
         </button>
       )}
 
-      <aside ref={sidebarRef} className={`sidebar ${isMobileOpen ? "open" : ""}`} aria-label="Main navigation">
+      <aside
+        inert={isMobile && !isMobileOpen}
+        ref={sidebarRef}
+        className={`sidebar ${isMobileOpen ? "open" : ""}`}
+        aria-label="Main navigation"
+      >
         <nav className="nav-content">
           <div className="icons">
             {navItems.map((item, i) => {
-              const activeClass = item.type === "route" && isRouteActive(item.path) ? "active" : "";
+              const activeClass =
+                item.type === "route" && isRouteActive(item.path)
+                  ? "active"
+                  : "";
               const commonProps = {
                 className: `icon-label ${activeClass}`,
                 key: i,
@@ -151,7 +198,12 @@ const Navbar = () => {
                 );
               } else if (item.type === "external") {
                 return (
-                  <a href={item.path} target="_blank" rel="noopener noreferrer" {...commonProps}>
+                  <a
+                    href={item.path}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    {...commonProps}
+                  >
                     {item.icon}
                     <span className="nav-label">{item.label}</span>
                   </a>

@@ -2,7 +2,7 @@
 .contact-section {
   color: white;
   padding: 60px 20px;
-  font-family: 'Segoe UI', sans-serif;
+  font-family: "Segoe UI", sans-serif;
   text-align: center;
 }
 
@@ -32,20 +32,21 @@
 }
 
 .contact-info1 {
+  overflow-wrap: anywhere;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 20px;
   font-size: 1rem;
   color: rgba(255, 255, 255, 0.85);
-  max-width: 300px;
+  max-width: min(100%, 300px);
 }
 
 .contact-form {
   display: flex;
   flex-direction: column;
   gap: 15px;
-  width: 300px;
+  width: min(100%, 300px);
 }
 
 .contact-input,
@@ -120,7 +121,7 @@
   justify-content: center;
   flex-shrink: 0;
   position: relative;
-  top:7px;
+  top: 7px;
 }
 
 .social-icons {
@@ -156,13 +157,13 @@
 
 .status-message.success {
   background-color: rgba(40, 167, 69, 0.2);
-  color: #28a745;
+  color: #91efbb;
   border: 1px solid #28a745;
 }
 
 .status-message.error {
   background-color: rgba(220, 53, 69, 0.2);
-  color: #dc3545;
+  color: #ffc6cf;
   border: 1px solid #dc3545;
 }
 
@@ -174,9 +175,8 @@
   }
 
   .contact-info1 {
+    overflow-wrap: anywhere;
     align-items: center;
     text-align: center;
   }
-  
-
 }

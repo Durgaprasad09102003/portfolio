@@ -57,7 +57,7 @@ const skillsData = [
 const SkillSection = () => {
   return (
     <div id="skills" className="dark-skill-page">
-      <h1 className="dark-title"><FaTools /> Skills</h1>
+      <h2 className="dark-title"><FaTools /> Skills</h2>
 
       <div className="dark-skill-legend">
         <LegendItem color="#facc15" label="Beginner" />
